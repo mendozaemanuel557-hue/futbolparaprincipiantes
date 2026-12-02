@@ -1,11 +1,553 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#f5f4ed">
+    <meta name="description" content="Una guía sencilla para empezar a disfrutar y jugar al fútbol: reglas, posiciones y primeros pasos.">
+    <title>Fútbol desde cero — Tu guía para empezar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #17231d;
+            --muted: #647168;
+            --green: #164d36;
+            --green-bright: #c9ef74;
+            --paper: #f5f4ed;
+            --white: #fffefa;
+            --line: #e5e7dc;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { display: block; width: 100%; object-fit: cover; }
+
+        .wrap {
+            width: min(1160px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .topbar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: Outfit, sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -.5px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 35px;
+            aspect-ratio: 1;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--green);
+            color: var(--green-bright);
+            font-size: 18px;
+        }
+
+        nav { display: flex; align-items: center; gap: 30px; }
+        nav a { color: #536057; font-size: 13px; font-weight: 600; }
+        nav a:hover, nav a:focus-visible { color: var(--green); }
+
+        .nav-cta {
+            padding: 11px 17px;
+            border-radius: 999px;
+            background: var(--green);
+            color: white;
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            min-height: 520px;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 28px;
+            background: #193b2d;
+            color: white;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            object-position: center 54%;
+        }
+
+        .hero::after {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(10, 28, 20, .87) 0%, rgba(12, 31, 22, .71) 43%, rgba(13, 30, 22, .12) 100%);
+            content: "";
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: min(610px, 100%);
+            padding: 68px 7%;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 20px;
+            color: var(--green-bright);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 22px;
+            height: 2px;
+            background: currentColor;
+            content: "";
+        }
+
+        h1, h2, h3, p { margin-top: 0; }
+        h1, h2, h3 { font-family: Outfit, sans-serif; }
+
+        h1 {
+            max-width: 550px;
+            margin-bottom: 18px;
+            font-size: clamp(42px, 6vw, 72px);
+            font-weight: 600;
+            letter-spacing: -3px;
+            line-height: .99;
+        }
+
+        h1 span { color: var(--green-bright); }
+
+        .hero p {
+            max-width: 430px;
+            margin-bottom: 29px;
+            color: rgba(255,255,255,.82);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 19px;
+            border-radius: 999px;
+            background: var(--green-bright);
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform .2s ease, background .2s ease;
+        }
+
+        .button:hover { transform: translateY(-2px); background: #d7fa8f; }
+
+        .intro {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 88px 0 34px;
+        }
+
+        .section-label {
+            margin-bottom: 12px;
+            color: #64813f;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin-bottom: 0;
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 600;
+            letter-spacing: -1.7px;
+            line-height: 1.1;
+        }
+
+        .intro > p {
+            max-width: 390px;
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .basics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .basic-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            background: var(--white);
+        }
+
+        .basic-card img { height: 195px; }
+        .card-copy { padding: 20px 21px 22px; }
+        .card-number { color: #7f945e; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+        .basic-card h3 { margin: 9px 0 7px; font-size: 20px; letter-spacing: -.4px; }
+        .basic-card p { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+        .positions {
+            display: grid;
+            grid-template-columns: .92fr 1.08fr;
+            align-items: center;
+            gap: 66px;
+            padding: 100px 0;
+        }
+
+        .positions-photo { position: relative; }
+        .positions-photo img { height: 440px; border-radius: 23px; }
+
+        .photo-note {
+            position: absolute;
+            right: -17px;
+            bottom: 22px;
+            max-width: 200px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: var(--green);
+            color: white;
+            font-size: 12px;
+            line-height: 1.5;
+            box-shadow: 0 10px 24px #17231d24;
+        }
+
+        .photo-note strong { display: block; margin-bottom: 3px; color: var(--green-bright); font-size: 13px; }
+        .positions-copy > p { max-width: 470px; margin: 17px 0 22px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+
+        .position-list { display: grid; gap: 0; }
+        .position-item {
+            display: grid;
+            grid-template-columns: 39px 1fr;
+            gap: 13px;
+            padding: 15px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .position-icon {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border-radius: 12px;
+            background: #e8eddc;
+            color: var(--green);
+            font-size: 16px;
+        }
+
+        .position-item h3 { margin: 0 0 3px; font-size: 15px; }
+        .position-item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+        .rules {
+            padding: 65px;
+            border-radius: 25px;
+            background: #e9eddf;
+        }
+
+        .rules-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 32px;
+        }
+
+        .rules-heading p { max-width: 365px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+        .rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+        .rule {
+            min-height: 155px;
+            padding: 21px;
+            border: 1px solid #dbe1cf;
+            border-radius: 16px;
+            background: rgba(255,254,250,.72);
+        }
+
+        .rule-icon { margin-bottom: 15px; font-size: 21px; }
+        .rule h3 { margin-bottom: 6px; font-size: 16px; }
+        .rule p { margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+        .start {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+            padding: 100px 0;
+        }
+
+        .start-copy > p { max-width: 440px; margin: 17px 0 24px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+        .checklist { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; }
+        .checklist li { display: flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 600; }
+        .check {
+            display: grid;
+            width: 23px;
+            height: 23px;
+            flex: 0 0 23px;
+            place-items: center;
+            border-radius: 50%;
+            background: #e4edcf;
+            color: var(--green);
+            font-size: 12px;
+        }
+
+        .start-photo img { height: 370px; border-radius: 22px; }
+
+        .closing {
+            display: flex;
+            min-height: 218px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 40px 54px;
+            border-radius: 23px;
+            background: var(--green);
+            color: white;
+        }
+
+        .closing h2 { max-width: 570px; font-size: clamp(27px, 3.8vw, 40px); }
+        .closing p { margin: 11px 0 0; color: #d0dbd2; font-size: 13px; }
+        .closing .button { flex: 0 0 auto; }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 28px 0 34px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (max-width: 760px) {
+            .wrap { width: min(100% - 32px, 560px); }
+            .topbar { min-height: 68px; }
+            nav { gap: 16px; }
+            nav a:not(.nav-cta) { display: none; }
+            .nav-cta { padding: 10px 14px; font-size: 12px; }
+            .hero { min-height: 540px; border-radius: 21px; }
+            .hero-image { object-position: 61% center; }
+            .hero::after { background: linear-gradient(90deg, rgba(10,28,20,.87), rgba(10,28,20,.55)); }
+            .hero-content { padding: 54px 27px; }
+            h1 { font-size: clamp(44px, 12vw, 64px); letter-spacing: -2.5px; }
+            .intro { display: block; padding: 67px 0 25px; }
+            .intro > p { margin-top: 16px; }
+            .basics-grid { grid-template-columns: 1fr; gap: 13px; }
+            .basic-card { display: grid; grid-template-columns: 39% 1fr; min-height: 160px; }
+            .basic-card img { height: 100%; min-height: 160px; }
+            .card-copy { align-self: center; padding: 15px; }
+            .basic-card h3 { font-size: 18px; }
+            .basic-card p { font-size: 12px; }
+            .positions { grid-template-columns: 1fr; gap: 38px; padding: 72px 0; }
+            .positions-photo img { height: 350px; }
+            .photo-note { right: 12px; bottom: 14px; }
+            .rules { padding: 34px 22px; }
+            .rules-heading { display: block; }
+            .rules-heading p { margin-top: 14px; }
+            .rules-grid { grid-template-columns: 1fr 1fr; }
+            .rule { min-height: 148px; padding: 16px; }
+            .start { grid-template-columns: 1fr; gap: 30px; padding: 72px 0; }
+            .start-photo { grid-row: 1; }
+            .start-photo img { height: 290px; }
+            .closing { display: block; padding: 34px 25px; }
+            .closing .button { margin-top: 24px; }
+            footer { flex-direction: column; gap: 8px; }
+        }
+
+        @media (max-width: 390px) {
+            .rules-grid { grid-template-columns: 1fr; }
+            .basic-card { grid-template-columns: 35% 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: .01ms !important; }
+        }
+    </style>
 </head>
 <body>
-    
+    <header class="wrap topbar">
+        <a class="brand" href="#" aria-label="Fútbol desde cero, inicio">
+            <span class="brand-mark" aria-hidden="true">⚽</span>
+            Fútbol desde cero
+        </a>
+        <nav aria-label="Navegación principal">
+            <a href="#fundamentos">Fundamentos</a>
+            <a href="#posiciones">Posiciones</a>
+            <a href="#reglas">Reglas</a>
+            <a class="nav-cta" href="#primeros-pasos">Empezar ahora <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="wrap hero" aria-labelledby="hero-title">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" alt="Un balón de fútbol sobre el césped de un campo" fetchpriority="high">
+            <div class="hero-content">
+                <div class="eyebrow">Tu primera guía de fútbol</div>
+                <h1 id="hero-title">El fútbol es para <span>todos.</span></h1>
+                <p>Aprende lo esencial, encuentra tu lugar en la cancha y disfruta cada pase. Sin experiencia previa, solo ganas de jugar.</p>
+                <a class="button" href="#fundamentos">Descubre lo básico <span aria-hidden="true">↓</span></a>
+            </div>
+        </section>
+
+        <section class="wrap" id="fundamentos">
+            <div class="intro">
+                <div>
+                    <div class="section-label">Lo primero, lo primero</div>
+                    <h2>El juego en<br>tres ideas.</h2>
+                </div>
+                <p>El fútbol se entiende mejor jugando. Empieza por estas tres bases y ya tendrás lo necesario para entrar a la cancha.</p>
+            </div>
+            <div class="basics-grid">
+                <article class="basic-card">
+                    <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&amp;fit=crop&amp;w=850&amp;q=80" alt="Jugadores disputando un partido de fútbol" loading="lazy">
+                    <div class="card-copy">
+                        <span class="card-number">01 / EL OBJETIVO</span>
+                        <h3>Un equipo, una meta</h3>
+                        <p>Dos equipos intentan marcar en la portería rival. Gana quien anota más goles durante el partido.</p>
+                    </div>
+                </article>
+                <article class="basic-card">
+                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=850&amp;q=80" alt="Balón de fútbol preparado para un pase" loading="lazy">
+                    <div class="card-copy">
+                        <span class="card-number">02 / EL BALÓN</span>
+                        <h3>Pasa y muévete</h3>
+                        <p>Usa los pies para pasar, avanzar y tirar. Levanta la vista: tus compañeros siempre son una opción.</p>
+                    </div>
+                </article>
+                <article class="basic-card">
+                    <img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&amp;fit=crop&amp;w=850&amp;q=80" alt="Campo de fútbol con las líneas de juego visibles" loading="lazy">
+                    <div class="card-copy">
+                        <span class="card-number">03 / EL EQUIPO</span>
+                        <h3>Jugar en conjunto</h3>
+                        <p>Defender y atacar es tarea de todos. Hablarse y apoyarse hace que el equipo juegue mejor.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="wrap positions" id="posiciones">
+            <div class="positions-photo">
+                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Vista amplia de un campo de fútbol" loading="lazy">
+                <div class="photo-note"><strong>¿Un consejo?</strong>Prueba distintas posiciones. La mejor para ti es la que más disfrutas.</div>
+            </div>
+            <div class="positions-copy">
+                <div class="section-label">Encuentra tu lugar</div>
+                <h2>¿Qué hace cada<br>posición?</h2>
+                <p>En el campo, cada jugador tiene una zona y una función. Estas son las cuatro posiciones principales:</p>
+                <div class="position-list">
+                    <article class="position-item">
+                        <span class="position-icon" aria-hidden="true">▣</span>
+                        <div><h3>Portero</h3><p>Protege la portería y es el único que puede tocar el balón con las manos dentro de su área.</p></div>
+                    </article>
+                    <article class="position-item">
+                        <span class="position-icon" aria-hidden="true">⬟</span>
+                        <div><h3>Defensas</h3><p>Ayudan a recuperar el balón y evitan que el rival llegue a la portería.</p></div>
+                    </article>
+                    <article class="position-item">
+                        <span class="position-icon" aria-hidden="true">↔</span>
+                        <div><h3>Centrocampistas</h3><p>Conectan la defensa con el ataque y suelen participar mucho en los pases.</p></div>
+                    </article>
+                    <article class="position-item">
+                        <span class="position-icon" aria-hidden="true">↗</span>
+                        <div><h3>Delanteros</h3><p>Buscan crear oportunidades y marcar goles cerca de la portería contraria.</p></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap" id="reglas">
+            <div class="rules">
+                <div class="rules-heading">
+                    <div>
+                        <div class="section-label">Reglas fáciles de recordar</div>
+                        <h2>La cancha tiene<br>sus acuerdos.</h2>
+                    </div>
+                    <p>No necesitas memorizar el reglamento entero para empezar. Quédate con estas claves y aprende el resto sobre la marcha.</p>
+                </div>
+                <div class="rules-grid">
+                    <article class="rule">
+                        <div class="rule-icon" aria-hidden="true">🦶</div>
+                        <h3>Manos, no</h3>
+                        <p>Los jugadores de campo no pueden tocar el balón con las manos o los brazos. El portero sí puede hacerlo en su área.</p>
+                    </article>
+                    <article class="rule">
+                        <div class="rule-icon" aria-hidden="true">🚩</div>
+                        <h3>El balón sale</h3>
+                        <p>Si cruza completamente una línea lateral, se reanuda con un saque de banda. Si sale por la línea de fondo, hay saque de meta o córner.</p>
+                    </article>
+                    <article class="rule">
+                        <div class="rule-icon" aria-hidden="true">🤝</div>
+                        <h3>Juego limpio</h3>
+                        <p>Evita empujar, sujetar o hacer entradas peligrosas. Respeta al árbitro, al rival y a tus compañeros.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap start" id="primeros-pasos">
+            <div class="start-copy">
+                <div class="section-label">Tu aventura empieza aquí</div>
+                <h2>No hace falta<br>ser profesional.</h2>
+                <p>Para dar tus primeros toques solo necesitas un poco de espacio y ganas de probar. Empieza a tu ritmo:</p>
+                <ul class="checklist">
+                    <li><span class="check" aria-hidden="true">✓</span> Busca un balón y un lugar seguro para jugar.</li>
+                    <li><span class="check" aria-hidden="true">✓</span> Practica pases cortos con ambos pies.</li>
+                    <li><span class="check" aria-hidden="true">✓</span> Invita a alguien: jugar juntos siempre suma.</li>
+                </ul>
+            </div>
+            <div class="start-photo">
+                <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Amigos jugando al fútbol al aire libre" loading="lazy">
+            </div>
+        </section>
+
+        <section class="wrap closing" aria-labelledby="closing-title">
+            <div>
+                <h2 id="closing-title">Tu primer partido empieza con un paso.</h2>
+                <p>Sal, juega, equivócate y vuelve a intentarlo. Así se aprende.</p>
+            </div>
+            <a class="button" href="#fundamentos">Volver al inicio <span aria-hidden="true">↑</span></a>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <span>© 2025 Fútbol desde cero</span>
+        <span>Hecho para quienes empiezan a jugar.</span>
+    </footer>
 </body>
 </html>
